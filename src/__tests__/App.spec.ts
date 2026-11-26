@@ -27,6 +27,27 @@ describe('App', () => {
     expect(wrapper.text()).toContain('Trusted by 5,000+ landlords')
   })
 
+  it('renders web support link on home screen next to Android and iOS links', async () => {
+    const wrapper = mount(App, {
+      global: {
+        plugins: [router],
+      },
+    })
+
+    await flushPromises()
+
+    const webLink = wrapper.find('a.hero-section__store-link--web')
+    expect(webLink.exists()).toBe(true)
+    expect(webLink.attributes('href')).toBe('https://myrents-app.com')
+    expect(webLink.text()).toContain('Web App')
+
+    const playStoreLink = wrapper.find('a[href*="play.google.com"]')
+    expect(playStoreLink.exists()).toBe(true)
+
+    const appStoreLink = wrapper.find('a[href*="apps.apple.com"]')
+    expect(appStoreLink.exists()).toBe(true)
+  })
+
   it('renders the legal page route', async () => {
     await router.push('/privacy-policy')
 

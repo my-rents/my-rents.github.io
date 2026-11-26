@@ -232,6 +232,7 @@ export interface ForumSection {
 export interface SiteContent {
   playStoreUrl: string
   appStoreUrl: string
+  webAppUrl: string
   meta: {
     routeTitles: Record<AppRouteName, string>
   }
@@ -249,6 +250,8 @@ export interface SiteContent {
     copy: string
     playStoreCtaLabel: string
     appStoreCtaLabel: string
+    webAppCtaLabel: string
+    webAppSubLabel: string
     contactCtaLabel: string
     trustLabel: string
     banner: string
@@ -385,6 +388,7 @@ export const defaultLocale: SiteLocale = 'en'
 
 const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.drodriguez.my_rents'
 const APP_STORE_URL = 'https://apps.apple.com/es/app/my-rents-property-manager-pro/id1537064606'
+const WEB_APP_URL = 'https://myrents-app.com'
 const CONTACT_EMAIL = 'info@myrents-app.com'
 const FORUM_URL = 'https://drodriguez-support.com'
 const FEATURE_SPOTLIGHT_IMAGE = rentEs
@@ -785,6 +789,7 @@ const baseSiteContentByLocale: Record<'en' | 'es', SiteContent> = {
   en: {
     playStoreUrl: PLAY_STORE_URL,
     appStoreUrl: APP_STORE_URL,
+    webAppUrl: WEB_APP_URL,
     meta: {
       routeTitles: {
         home: 'MY RENTS | Property Manager App for Landlords',
@@ -820,6 +825,8 @@ const baseSiteContentByLocale: Record<'en' | 'es', SiteContent> = {
       copy: 'Stop jumping between spreadsheets, WhatsApp, bank statements, and calendars. Track rent, expenses, leases, and documents from your phone — so tax season is a review, not a rebuild.',
       playStoreCtaLabel: 'Download for Android',
       appStoreCtaLabel: 'Download for iOS',
+      webAppCtaLabel: 'Web App',
+      webAppSubLabel: 'Available on',
       contactCtaLabel: 'Contact us',
       banner: heroBanners.en,
       videoUrl: heroVideos.en,
@@ -1795,6 +1802,7 @@ const baseSiteContentByLocale: Record<'en' | 'es', SiteContent> = {
   es: {
     playStoreUrl: PLAY_STORE_URL,
     appStoreUrl: APP_STORE_URL,
+    webAppUrl: WEB_APP_URL,
     meta: {
       routeTitles: {
         home: 'MY RENTS | App para gestionar alquileres y propiedades',
@@ -1830,6 +1838,8 @@ const baseSiteContentByLocale: Record<'en' | 'es', SiteContent> = {
       copy: 'Deja de saltar entre hojas de cálculo, WhatsApp, extractos bancarios y calendarios. Controla cobros, gastos, contratos y documentos desde el móvil — para que los impuestos sean un repaso, no un trabajo de reconstrucción.',
       playStoreCtaLabel: 'Descargar para Android',
       appStoreCtaLabel: 'Descargar para iOS',
+      webAppCtaLabel: 'App Web',
+      webAppSubLabel: 'Disponible en',
       contactCtaLabel: 'Contactar con nosotros',
       banner: heroBanners.es,
       videoUrl: heroVideos.es,
@@ -2852,6 +2862,7 @@ const createLocalizedSiteContent = (
 const deOverride: SiteContentWithoutLegalPages = {
   playStoreUrl: PLAY_STORE_URL,
   appStoreUrl: APP_STORE_URL,
+  webAppUrl: WEB_APP_URL,
   meta: {
     routeTitles: {
       home: 'MY RENTS | Mietverwaltungs-App',
@@ -2887,6 +2898,8 @@ const deOverride: SiteContentWithoutLegalPages = {
     copy: 'Schon wenige Immobilien reichen für echtes Verwaltungschaos: Mieten kommen verspätet oder in Teilbeträgen, Reparaturrechnungen landen im Auto oder in WhatsApp, Vertragsdaten stecken in PDFs und zur Steuerzeit beginnt das Rekonstruieren. My Rents bringt Immobilien, Mietverträge, Zahlungen, Ausgaben, Dokumente und Kontakte an einen Ort.',
     playStoreCtaLabel: 'Für Android herunterladen',
     appStoreCtaLabel: 'Für iOS herunterladen',
+    webAppCtaLabel: 'Web-App',
+    webAppSubLabel: 'Verfügbar als',
     contactCtaLabel: 'Kontaktiere uns',
     banner: heroBanners.de,
     videoUrl: heroVideos.de,
@@ -3513,6 +3526,7 @@ const deOverride: SiteContentWithoutLegalPages = {
 const frOverride: SiteContentWithoutLegalPages = {
   playStoreUrl: PLAY_STORE_URL,
   appStoreUrl: APP_STORE_URL,
+  webAppUrl: WEB_APP_URL,
   meta: {
     routeTitles: {
       home: 'MY RENTS | App de gestion locative',
@@ -3548,6 +3562,8 @@ const frOverride: SiteContentWithoutLegalPages = {
     copy: 'Quelques biens suffisent pour créer un vrai chaos administratif : loyers en retard ou payés en plusieurs fois, factures de réparation qui finissent dans la voiture ou sur WhatsApp, dates de bail cachées dans des PDF, et saison fiscale qui oblige à tout reconstruire. My Rents réunit biens, baux, paiements, dépenses, documents et contacts au même endroit.',
     playStoreCtaLabel: 'Télécharger pour Android',
     appStoreCtaLabel: 'Télécharger pour iOS',
+    webAppCtaLabel: 'App Web',
+    webAppSubLabel: 'Disponible sur',
     contactCtaLabel: 'Nous contacter',
     banner: heroBanners.fr,
     videoUrl: heroVideos.fr,
@@ -4176,6 +4192,7 @@ const frOverride: SiteContentWithoutLegalPages = {
 const itOverride: SiteContentWithoutLegalPages = {
   playStoreUrl: PLAY_STORE_URL,
   appStoreUrl: APP_STORE_URL,
+  webAppUrl: WEB_APP_URL,
   meta: {
     routeTitles: {
       home: 'MY RENTS | App per la gestione degli affitti',
@@ -4211,6 +4228,8 @@ const itOverride: SiteContentWithoutLegalPages = {
     copy: 'Bastano poche proprietà per creare vero caos amministrativo: pagamenti che arrivano in ritardo o a rate, fatture di riparazione che finiscono in auto o su WhatsApp, date dei contratti nascoste nei PDF e periodo fiscale che costringe a ricostruire tutto. My Rents riunisce immobili, contratti, pagamenti, spese, documenti e contatti in un solo posto.',
     playStoreCtaLabel: 'Scarica per Android',
     appStoreCtaLabel: 'Scarica per iOS',
+    webAppCtaLabel: 'Web App',
+    webAppSubLabel: 'Disponibile su',
     contactCtaLabel: 'Contattaci',
     banner: heroBanners.it,
     videoUrl: heroVideos.it,
@@ -4835,6 +4854,7 @@ const itOverride: SiteContentWithoutLegalPages = {
 const ptOverride: SiteContentWithoutLegalPages = {
   playStoreUrl: PLAY_STORE_URL,
   appStoreUrl: APP_STORE_URL,
+  webAppUrl: WEB_APP_URL,
   meta: {
     routeTitles: {
       home: 'MY RENTS | App de gestão de alugueres',
@@ -4870,6 +4890,8 @@ const ptOverride: SiteContentWithoutLegalPages = {
     copy: 'Bastam poucos imóveis para criar verdadeiro caos administrativo: rendas que chegam tarde ou por partes, faturas de reparação que acabam no carro ou no WhatsApp, datas de contrato escondidas em PDFs e época fiscal que obriga a reconstruir tudo. O My Rents junta imóveis, contratos, pagamentos, despesas, documentos e contactos num só lugar.',
     playStoreCtaLabel: 'Transferir para Android',
     appStoreCtaLabel: 'Transferir para iOS',
+    webAppCtaLabel: 'App Web',
+    webAppSubLabel: 'Disponível na',
     contactCtaLabel: 'Contacte-nos',
     banner: heroBanners.pt,
     videoUrl: heroVideos.pt,
@@ -5494,6 +5516,7 @@ const ptOverride: SiteContentWithoutLegalPages = {
 const nlOverride: SiteContentWithoutLegalPages = {
   playStoreUrl: PLAY_STORE_URL,
   appStoreUrl: APP_STORE_URL,
+  webAppUrl: WEB_APP_URL,
   meta: {
     routeTitles: {
       home: 'MY RENTS | Vastgoedbeheer-app voor verhuurders',
@@ -5529,6 +5552,8 @@ const nlOverride: SiteContentWithoutLegalPages = {
     copy: 'Stop met schakelen tussen spreadsheets, WhatsApp, bankafschriften en kalenders. Houd huur, uitgaven, contracten en documenten bij vanaf je telefoon — zodat belastingaangifte een controle is, geen wederopbouw.',
     playStoreCtaLabel: 'Download voor Android',
     appStoreCtaLabel: 'Download voor iOS',
+    webAppCtaLabel: 'Web-app',
+    webAppSubLabel: 'Beschikbaar op',
     contactCtaLabel: 'Neem contact op',
     banner: heroBanners.nl,
     videoUrl: heroVideos.nl,

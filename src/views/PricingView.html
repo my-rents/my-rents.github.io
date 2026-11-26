@@ -47,20 +47,26 @@
 
           <div class="pricing-view__card-price">
             <strong>{{ plan.priceHeading }}</strong>
+            <span v-if="plan.priceCaption" class="pricing-view__card-period"
+              >{{ plan.priceCaption }}</span
+            >
           </div>
 
           <p class="pricing-view__card-summary">{{ plan.summary }}</p>
+
+          <AppButton
+            :label="plan.ctaLabel"
+            :href="plan.ctaUrl"
+            target="_blank"
+            :variant="plan.isPopular ? 'solid' : 'light'"
+            class="pricing-view__card-cta"
+          />
 
           <div v-if="plan.key === 'annual'" class="pricing-view__card-trial-badge">
             {{ content.pricing.trialLabel }}
           </div>
         </article>
       </div>
-
-      <!-- Country note -->
-      <p v-if="false" class="pricing-view__country-note">
-        {{ content.pricing.countryNoteLabel.replace('{country}', selectedCountryName ?? '') }}
-      </p>
     </div>
   </section>
 
