@@ -52,6 +52,33 @@
                 loading="lazy"
               />
             </a>
+
+            <a
+              class="hero-section__store-link hero-section__store-link--web"
+              :href="content.webAppUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              :aria-label="content.hero.webAppCtaLabel"
+            >
+              <svg
+                class="hero-section__web-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="10" />
+                <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+                <path d="M2 12h20" />
+              </svg>
+              <div class="hero-section__web-text">
+                <span class="hero-section__web-badge-sub">{{ content.hero.webAppSubLabel }}</span>
+                <span class="hero-section__web-badge-main">{{ content.hero.webAppCtaLabel }}</span>
+              </div>
+            </a>
           </div>
         </div>
       </div>

@@ -27,6 +27,7 @@
   },
   "dependencies": {
     "@lineiconshq/free-icons": "^1.0.4",
+    "@revenuecat/purchases-js": "^1.78.1",
     "file-saver": "^2.0.5",
     "firebase": "^12.11.0",
     "jszip": "^3.10.1",

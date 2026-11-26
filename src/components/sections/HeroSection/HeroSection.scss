@@ -79,6 +79,50 @@
   }
 }
 
+.hero-section__store-link--web {
+  box-sizing: border-box;
+  block-size: 3.1rem;
+  padding: 0 var(--space-s);
+  gap: var(--space-2xs);
+  min-inline-size: 9.5rem;
+  background: #000000;
+  color: var(--color-brand-contrast);
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.hero-section__web-icon {
+  inline-size: 1.55rem;
+  block-size: 1.55rem;
+  flex-shrink: 0;
+  stroke: #ffffff;
+}
+
+.hero-section__web-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  line-height: 1.15;
+  text-align: start;
+}
+
+.hero-section__web-badge-sub {
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  opacity: 0.85;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.hero-section__web-badge-main {
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  color: #ffffff;
+}
+
 .hero-section__rating {
   display: inline-flex;
   align-items: center;
